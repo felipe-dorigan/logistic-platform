@@ -41,7 +41,7 @@ flowchart LR
 ## Estrutura do Repositorio
 
 ```text
-logistic-platform-estudo/
+logistic-platform/
 	backend/
 		cmd/api/main.go
 		internal/

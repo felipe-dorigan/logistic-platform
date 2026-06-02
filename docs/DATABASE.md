@@ -19,6 +19,8 @@
 - scripts de seed obrigatorios para ambiente local
 - estrategia reversivel sempre que possivel
 
+No backend atual, as migrations ficam em `backend/migrations` e sao aplicadas automaticamente na inicializacao da API. Existe tambem o comando `go run ./cmd/migrate` para controle manual.
+
 ## Politica de exclusao
 
 - hard delete somente sem relacionamentos ativos
