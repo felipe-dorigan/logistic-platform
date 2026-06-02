@@ -34,8 +34,8 @@ export function LoginForm({ redirectTo = ROUTES.DASHBOARD }: LoginFormProps) {
   async function onSubmit(data: LoginFormData) {
     setServerError(null);
     try {
-    //   const response = await authService.login(data);
-    //   sessionManager.save(response.user, response.tokens);
+      const response = await authService.login(data);
+      sessionManager.save(response.user, response.tokens);
       router.replace(redirectTo);
       router.refresh();
     } catch (err) {
