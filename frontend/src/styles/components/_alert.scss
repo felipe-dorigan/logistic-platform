@@ -1,0 +1,45 @@
+@use '../tokens/tokens' as t;
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: t.$space-3;
+  padding: t.$space-4;
+  border-radius: t.$radius-md;
+  font-size: t.$font-size-sm;
+  line-height: t.$line-height-normal;
+  border: 1px solid transparent;
+
+  .alert-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .alert-text {
+    flex: 1;
+  }
+}
+
+.alert--error {
+  background-color: t.$color-error-subtle;
+  border-color: rgba(229, 62, 62, 0.3);
+  color: #FC8181;
+}
+
+.alert--success {
+  background-color: t.$color-success-subtle;
+  border-color: rgba(56, 161, 105, 0.3);
+  color: #68D391;
+}
+
+.alert--warning {
+  background-color: t.$color-warning-subtle;
+  border-color: rgba(214, 158, 46, 0.3);
+  color: #F6E05E;
+}
+
+.alert--info {
+  background-color: t.$color-brand-subtle;
+  border-color: rgba(61, 111, 255, 0.3);
+  color: #90B0FF;
+}

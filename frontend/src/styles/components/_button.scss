@@ -1,0 +1,100 @@
+@use '../tokens/tokens' as t;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: t.$space-2;
+  padding: t.$space-3 t.$space-6;
+  border-radius: t.$radius-md;
+  font-size: t.$font-size-sm;
+  font-weight: t.$font-weight-semibold;
+  letter-spacing: t.$letter-spacing-wide;
+  transition: background-color t.$transition-fast, box-shadow t.$transition-fast, opacity t.$transition-fast;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: t.$shadow-glow;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+// Variante primária
+.button--primary {
+  background-color: t.$color-brand;
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    background-color: t.$color-brand-hover;
+  }
+
+  &:active:not(:disabled) {
+    background-color: t.$color-brand-active;
+  }
+}
+
+// Variante outline
+.button--outline {
+  background-color: transparent;
+  border: 1px solid t.$color-border-strong;
+  color: t.$color-text-primary;
+
+  &:hover:not(:disabled) {
+    background-color: t.$color-bg-hover;
+    border-color: t.$color-text-secondary;
+  }
+}
+
+// Variante ghost (terceira ação)
+.button--ghost {
+  background-color: transparent;
+  color: t.$color-brand;
+
+  &:hover:not(:disabled) {
+    background-color: t.$color-brand-subtle;
+  }
+}
+
+// Tamanhos
+.button--sm {
+  padding: t.$space-2 t.$space-4;
+  font-size: t.$font-size-xs;
+}
+
+.button--lg {
+  padding: t.$space-4 t.$space-8;
+  font-size: t.$font-size-base;
+  border-radius: t.$radius-lg;
+}
+
+// Full width
+.button--full {
+  width: 100%;
+}
+
+// Loading
+.button--loading {
+  position: relative;
+  color: transparent;
+
+  .spinner {
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

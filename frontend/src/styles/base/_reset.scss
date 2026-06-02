@@ -1,0 +1,68 @@
+@use '../tokens/tokens' as t;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: t.$font-family;
+  font-size: t.$font-size-base;
+  font-weight: t.$font-weight-regular;
+  line-height: t.$line-height-normal;
+  color: t.$color-text-primary;
+  background-color: t.$color-bg-base;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: t.$color-brand;
+  text-decoration: none;
+  transition: color t.$transition-fast;
+
+  &:hover {
+    color: t.$color-brand-hover;
+  }
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  background: none;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: t.$font-weight-semibold;
+  line-height: t.$line-height-tight;
+  letter-spacing: t.$letter-spacing-tight;
+  color: t.$color-text-primary;
+}

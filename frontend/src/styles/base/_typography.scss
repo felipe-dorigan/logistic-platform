@@ -1,0 +1,40 @@
+@use '../tokens/tokens' as t;
+
+// ─── Headings ────────────────────────────────────────────────
+.heading-1 {
+  font-size: t.$font-size-3xl;
+  font-weight: t.$font-weight-bold;
+  letter-spacing: t.$letter-spacing-tight;
+  line-height: t.$line-height-tight;
+}
+
+.heading-2 {
+  font-size: t.$font-size-2xl;
+  font-weight: t.$font-weight-semibold;
+  letter-spacing: t.$letter-spacing-tight;
+}
+
+.heading-3 {
+  font-size: t.$font-size-xl;
+  font-weight: t.$font-weight-semibold;
+}
+
+// ─── Body Text ───────────────────────────────────────────────
+.text-sm   { font-size: t.$font-size-sm; }
+.text-base { font-size: t.$font-size-base; }
+.text-md   { font-size: t.$font-size-md; }
+
+.text-secondary { color: t.$color-text-secondary; }
+.text-disabled  { color: t.$color-text-disabled; }
+
+// ─── Link ─────────────────────────────────────────────────────
+.link {
+  color: t.$color-brand;
+  font-weight: t.$font-weight-medium;
+  transition: color t.$transition-fast;
+
+  &:hover {
+    color: t.$color-brand-hover;
+    text-decoration: underline;
+  }
+}

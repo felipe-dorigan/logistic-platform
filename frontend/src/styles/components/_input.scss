@@ -1,0 +1,98 @@
+@use '../tokens/tokens' as t;
+
+.input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: t.$space-1;
+}
+
+.input-label {
+  font-size: t.$font-size-sm;
+  font-weight: t.$font-weight-medium;
+  color: t.$color-text-secondary;
+  letter-spacing: t.$letter-spacing-wide;
+}
+
+.input-field {
+  width: 100%;
+  padding: t.$space-3 t.$space-4;
+  background-color: t.$color-bg-elevated;
+  border: 1px solid t.$color-border;
+  border-radius: t.$radius-md;
+  color: t.$color-text-primary;
+  font-size: t.$font-size-sm;
+  font-family: inherit;
+  transition: border-color t.$transition-fast, box-shadow t.$transition-fast;
+  outline: none;
+
+  &::placeholder {
+    color: t.$color-text-disabled;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: t.$color-border-strong;
+  }
+
+  &:focus {
+    border-color: t.$color-border-focus;
+    box-shadow: t.$shadow-glow;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.input-field--error {
+  border-color: t.$color-error;
+
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.25);
+  }
+}
+
+.input-error-message {
+  font-size: t.$font-size-xs;
+  color: t.$color-error;
+  margin-top: t.$space-1;
+}
+
+// Wrapper com ícone
+.input-container {
+  position: relative;
+
+  .input-icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: t.$color-text-disabled;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+
+    &--left  { left: t.$space-3; }
+    &--right { right: t.$space-3; }
+  }
+
+  &.has-left-icon .input-field  { padding-left: 2.5rem; }
+  &.has-right-icon .input-field { padding-right: 2.5rem; }
+
+  // Botão de toggle visibilidade senha
+  .input-toggle {
+    position: absolute;
+    right: t.$space-3;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: t.$color-text-disabled;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    transition: color t.$transition-fast;
+
+    &:hover { color: t.$color-text-secondary; }
+  }
+}
