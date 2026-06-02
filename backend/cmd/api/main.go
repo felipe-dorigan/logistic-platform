@@ -3,7 +3,7 @@ package main
 import (
 	"log"
 
-	"logistic-platform-estudo/backend/internal/app"
+	"logistic-platform/backend/internal/app"
 )
 
 func main() {

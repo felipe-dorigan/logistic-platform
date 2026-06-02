@@ -3,13 +3,19 @@ package app
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"os/signal"
 	"syscall"
 	"time"
 
-	"logistic-platform-estudo/backend/internal/platform/config"
-	"logistic-platform-estudo/backend/internal/platform/httpserver"
-	"logistic-platform-estudo/backend/pkg/logger"
+	authhandlers "logistic-platform/backend/internal/domain/auth/handlers"
+	authrepositories "logistic-platform/backend/internal/domain/auth/repositories"
+	authusecases "logistic-platform/backend/internal/domain/auth/usecases"
+	"logistic-platform/backend/internal/platform/config"
+	"logistic-platform/backend/internal/platform/database"
+	"logistic-platform/backend/internal/platform/httpserver"
+	"logistic-platform/backend/internal/platform/migrations"
+	"logistic-platform/backend/pkg/logger"
 )
 
 const shutdownTimeout = 5 * time.Second
@@ -18,7 +24,28 @@ func Run() error {
 	cfg := config.Load()
 	log := logger.New()
 
+	db, err := database.Open(cfg.Database)
+	if err != nil {
+		return fmt.Errorf("open database: %w", err)
+	}
+	defer db.Close()
+
+	if err := migrations.Apply(context.Background(), db, cfg.Database.MigrationsPath); err != nil {
+		return fmt.Errorf("apply migrations: %w", err)
+	}
+
+	authRepository := authrepositories.NewPostgresUserRepository(db)
+	authService := authusecases.NewService(
+		authRepository,
+		authusecases.NewBCryptPasswordHasher(),
+		authusecases.NewHMACTokenGenerator(cfg.AuthTokenSecret),
+	)
+	authHandler := authhandlers.New(authService)
+
 	server := httpserver.New(cfg.HTTPPort, log)
+	server.RegisterRoutes(func(mux *http.ServeMux) {
+		authHandler.RegisterRoutes(mux)
+	})
 	errCh := make(chan error, 1)
 
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
