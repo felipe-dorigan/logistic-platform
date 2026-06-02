@@ -5,10 +5,11 @@ Estrutura base do backend em Go com Clean Architecture e modularizacao por domin
 Status atual:
 
 - bootstrap da aplicacao pronto
-- servidor HTTP sobe sem rotas registradas
+- servidor HTTP sobe com rotas iniciais de autenticacao
 - camada de configuracao por variaveis de ambiente
 - logger padrao centralizado
 - dominios obrigatorios criados como esqueleto
+- migrations SQL aplicadas automaticamente no startup
 
 ## Como executar
 

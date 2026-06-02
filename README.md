@@ -52,7 +52,7 @@ Qualidade e entrega:
 ## Estrutura do repositório
 
 - docs: documentação técnica e de produto
-- backend: estrutura base backend em Go (sem rotas nesta fase)
+- backend: API em Go com autenticação inicial e migrations
 - frontend: aplicação frontend
 
 ## Status atual
@@ -76,9 +76,29 @@ Backend implementado nesta fase:
 
 - módulo Go inicial com bootstrap de aplicação
 - arquitetura base por domínio em `internal/domain`
-- servidor HTTP inicial sem rotas registradas
+- servidor HTTP com rotas de autenticação registradas
+- migrations SQL automáticas no startup da API
+- endpoints de autenticação disponíveis:
+  - POST /api/v1/auth/register
+  - POST /api/v1/auth/login
 
-Integrações reais de negócio seguem em próximas fases.
+Integrações de negócio adicionais seguem em próximas fases.
+
+## Status de execução das tarefas
+
+Resumo objetivo do que já foi entregue até agora:
+
+- [x] frontend base modular por domínio
+- [x] fluxo visual completo de autenticação (login/cadastro/esqueci/redefinir)
+- [x] guard de rotas no frontend por cookies de sessão
+- [x] testes unitários de validação e sessão no frontend
+- [x] backend com bootstrap, configuração e logger
+- [x] backend com migrations versionadas e aplicação automática
+- [x] backend com endpoints de autenticação (register/login)
+- [ ] refresh automático de token no frontend
+- [ ] callback OAuth Google
+- [ ] logout funcional no dashboard
+- [ ] expansão dos módulos de negócio (drivers, fleets, contracts, routes, freight, tracking, financial)
 
 ## Como executar o frontend localmente
 
