@@ -1,0 +1,29 @@
+# =========================
+# Sistema operacional
+# =========================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# =========================
+# IDE / Editor
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# Logs e temporários
+# =========================
+*.log
+*.tmp
+*.temp
+
+# =========================
+# Arquivos locais/sensíveis
+# =========================
+*.local
+
+# Evita problema comum no Windows com path reservado
+NUL
