@@ -1,12 +1,10 @@
 # Estágio 1: Compilação
-FROM golang:1.22-alpine AS builder
+FROM golang:1.25-alpine AS builder
 
 WORKDIR /app
 
 # Copia os arquivos de dependências
-COPY go.mod ./
-# Se você já tiver o go.sum, desinale a linha abaixo:
-# COPY go.sum ./
+COPY go.mod go.sum ./
 RUN go mod download
 
 # Copia o resto do código do backend
