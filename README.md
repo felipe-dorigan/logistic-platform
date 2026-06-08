@@ -124,6 +124,24 @@ Build e testes:
 - npm run build
 - npm test
 
+## Como subir os containers com Docker
+
+Pré-requisito:
+
+- Docker Desktop com Docker Compose habilitado
+
+Comando na raiz do projeto:
+
+- docker-compose up --build
+
+Para rodar em segundo plano:
+
+- docker-compose up --build -d
+
+Para parar os containers:
+
+- docker-compose down
+
 ## Documentação oficial do projeto
 
 Leitura recomendada:
