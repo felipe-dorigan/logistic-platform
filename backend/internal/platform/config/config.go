@@ -13,7 +13,7 @@ const (
 	defaultDBHost     = "localhost"
 	defaultDBPort     = "5432"
 	defaultDBUser     = "postgres"
-	defaultDBPassword = "postgres"
+	defaultDBPassword = "acesse"
 	defaultDBName     = "logistic_platform"
 	defaultDBSSLMode  = "disable"
 	defaultMigrations = "migrations"
