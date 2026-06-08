@@ -37,6 +37,7 @@ services:
       - DB_USER=postgres
       - DB_PASSWORD=acesse
       - DB_NAME=logistic_platform
+      - DB_SCHEMA=logistic
       - DB_SSLMODE=disable
       - DB_MIGRATIONS_PATH=migrations
     depends_on:

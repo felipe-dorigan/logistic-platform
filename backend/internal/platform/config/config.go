@@ -15,6 +15,7 @@ const (
 	defaultDBUser     = "postgres"
 	defaultDBPassword = "acesse"
 	defaultDBName     = "logistic_platform"
+	defaultDBSchema   = "logistic"
 	defaultDBSSLMode  = "disable"
 	defaultMigrations = "migrations"
 	defaultMaxOpen    = 10
@@ -27,6 +28,7 @@ type DatabaseConfig struct {
 	User           string
 	Password       string
 	Name           string
+	Schema         string
 	SSLMode        string
 	MaxOpenConns   int
 	MaxIdleConns   int
@@ -51,6 +53,7 @@ func Load() Config {
 			User:           getEnv("DB_USER", defaultDBUser),
 			Password:       getEnv("DB_PASSWORD", defaultDBPassword),
 			Name:           getEnv("DB_NAME", defaultDBName),
+			Schema:         getEnv("DB_SCHEMA", defaultDBSchema),
 			SSLMode:        getEnv("DB_SSLMODE", defaultDBSSLMode),
 			MaxOpenConns:   getEnvInt("DB_MAX_OPEN_CONNS", defaultMaxOpen),
 			MaxIdleConns:   getEnvInt("DB_MAX_IDLE_CONNS", defaultMaxIdle),
@@ -61,13 +64,14 @@ func Load() Config {
 
 func (cfg DatabaseConfig) DSN() string {
 	return fmt.Sprintf(
-		"postgres://%s:%s@%s:%s/%s?sslmode=%s",
+		"postgres://%s:%s@%s:%s/%s?sslmode=%s&search_path=%s,public",
 		cfg.User,
 		cfg.Password,
 		cfg.Host,
 		cfg.Port,
 		cfg.Name,
 		cfg.SSLMode,
+		cfg.Schema,
 	)
 }
 
