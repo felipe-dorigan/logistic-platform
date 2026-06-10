@@ -9,7 +9,7 @@ services:
       POSTGRES_PASSWORD: acesse
       POSTGRES_DB: logistic_platform
     ports:
-      - "5432:5432" # Expõe a porta para conseguires ligar um client local (ex: DBeaver, TablePlus)
+      - "5433:5432" # Expõe a porta para conseguires ligar um client local (ex: DBeaver, TablePlus)
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
