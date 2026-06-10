@@ -38,3 +38,12 @@ func Open(cfg config.DatabaseConfig) (*sql.DB, error) {
 	_ = db.Close()
 	return nil, fmt.Errorf("ping postgres: %w", pingErr)
 }
+
+// EnsureSchema cria o schema no banco de dados caso ele ainda não exista.
+func EnsureSchema(ctx context.Context, db *sql.DB, schema string) error {
+	_, err := db.ExecContext(ctx, fmt.Sprintf("CREATE SCHEMA IF NOT EXISTS %q", schema))
+	if err != nil {
+		return fmt.Errorf("ensure schema %q: %w", schema, err)
+	}
+	return nil
+}

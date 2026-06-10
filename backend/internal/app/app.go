@@ -30,6 +30,10 @@ func Run() error {
 	}
 	defer db.Close()
 
+	if err := database.EnsureSchema(context.Background(), db, cfg.Database.Schema); err != nil {
+		return fmt.Errorf("ensure schema: %w", err)
+	}
+
 	if err := migrations.Apply(context.Background(), db, cfg.Database.MigrationsPath); err != nil {
 		return fmt.Errorf("apply migrations: %w", err)
 	}
